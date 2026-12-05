@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
+import { JWT_SECRET } from "../config/jwt";
 
 export const verifyToken = (rolesPermitidos: number[] = []) => {
   return (req: Request, res: Response, next: NextFunction) => {
@@ -7,7 +8,7 @@ export const verifyToken = (rolesPermitidos: number[] = []) => {
     if (!token) return res.status(403).json({ message: "Token requerido" });
 
     try {
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || "secretkey") as any;
+      const decoded = jwt.verify(token, JWT_SECRET) as any;
       (req as any).user = decoded;
 
       // Si hay restricción de roles

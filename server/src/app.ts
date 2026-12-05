@@ -41,7 +41,10 @@ export class App {
    }
 
    private routes() {
-      this.app.use("/api/test", testRoutes);
+      // Ruta de diagnóstico: solo en desarrollo
+      if (process.env.NODE_ENV !== "production") {
+         this.app.use("/api/test", testRoutes);
+      }
       this.app.use("/api/auth", authRoutes);
       this.app.use("/api/usuarios", usuarioRoutes);
       this.app.use("/api/habitaciones", habitacionRoutes);

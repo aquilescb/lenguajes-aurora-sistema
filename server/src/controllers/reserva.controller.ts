@@ -269,11 +269,9 @@ export const crearReservaDesdeLanding = async (req: Request, res: Response) => {
          fecha_inicio,
          fecha_fin,
          observaciones,
-         // datos de pago (solo log)
+         // datos de pago (simulado: solo titular y últimos 4 dígitos)
          cardName,
-         cardNumber,
-         cvc,
-         expiry,
+         cardLast4,
       } = req.body;
 
       // Validaciones básicas
@@ -388,7 +386,7 @@ export const crearReservaDesdeLanding = async (req: Request, res: Response) => {
       console.log(
          `Reserva con pago - Cliente: ${
             cardName ?? `${nombre} ${apellido}`
-         }, Tarjeta: ${cardNumber ? String(cardNumber).slice(-4) : "****"}`
+         }, Tarjeta: ${cardLast4 ? String(cardLast4).replace(/\D/g, "").slice(-4) : "****"}`
       );
 
       // Crear reserva aprobada (online): creada_por NULL, modificada_por NULL

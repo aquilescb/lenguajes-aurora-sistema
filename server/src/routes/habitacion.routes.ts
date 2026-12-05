@@ -33,6 +33,6 @@ router.put("/:id", verifyToken([1, 2]), actualizarHabitacion);
 
 // Obtener tipos de habitación con su cantidad de habitaciones
 router.get("/tipos/lista", getTiposHabitacion);
-router.patch("/:id/observaciones", actualizarObservacionesHabitacion);
+router.patch("/:id/observaciones", verifyToken([1, 2]), actualizarObservacionesHabitacion);
 
 export default router;
